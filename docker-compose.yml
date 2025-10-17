@@ -1,0 +1,22 @@
+version: "3.8"
+services:
+  backend:
+    build: ./backend
+    container_name: harmoniya_backend
+    volumes:
+      - ./backend/data:/app/data
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./data/harmoniya.db
+      - SECRET_KEY=${SECRET_KEY:-CHANGE_ME}
+      - CRAWL_INTERVAL_MIN=1440
+      - ENABLE_OPENAI=false
+      - OPENAI_API_KEY=
+  frontend:
+    build: ./frontend
+    container_name: harmoniya_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API=http://localhost:8000/api/v1

@@ -1,0 +1,4 @@
+project = "harmoniya-next"
+build = "cd frontend && npm run build"
+publish = "frontend/.next"
+environment = { NEXT_PUBLIC_API = "https://harmoniya-backend.onrender.com/api/v1" }

@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  backend:
+    build: .
+    container_name: harmoniya_backend
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./data/harmoniya.db
+      - SECRET_KEY=CHANGE_ME
+      - CRAWL_INTERVAL_MIN=1440
+      - ENABLE_OPENAI=false
+      - OPENAI_API_KEY=
+      - TRANSFORMERS_CACHE=/app/data/.cache

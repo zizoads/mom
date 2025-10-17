@@ -1,0 +1,32 @@
+version: "3.8"
+services:
+  backend:
+    image: harmoniya-backend:latest
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+    environment:
+      - DATABASE_URL=sqlite:///./data/harmoniya.db
+      - SECRET_KEY=${SECRET_KEY:-CHANGE_ME}
+    volumes:
+      - backend-data:/app/data
+    networks:
+      - harmoniya-net
+  frontend:
+    image: harmoniya-frontend:latest
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+    environment:
+      - NEXT_PUBLIC_API=http://backend:8000/api/v1
+    ports:
+      - "3000:3000"
+    networks:
+      - harmoniya-net
+volumes:
+  backend-data:
+networks:
+  harmoniya-net:
+    driver: overlay

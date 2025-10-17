@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: harmoniya-backend
+    env: python
+    buildCommand: cd backend && pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port 8000
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./data/harmoniya.db
+      - key: SECRET_KEY
+        generateValue: true
+  - type: web
+    name: harmoniya-frontend
+    env: node
+    buildCommand: cd frontend && npm ci && npm run build
+    startCommand: cd frontend && npm start
+    envVars:
+      - key: NEXT_PUBLIC_API
+        value: https://harmoniya-backend.onrender.com/api/v1
